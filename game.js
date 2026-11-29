@@ -11,3 +11,22 @@ export function randomHex(n){return Array.from(crypto.getRandomValues(new Uint8A
 export async function hashHand(code,round,uid,reveal){const bytes=new TextEncoder().encode(`${code}|${round}|${uid}|${reveal}`);return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('')}
 export const cleanCode=s=>String(s).toUpperCase().replace(/[\s-]/g,'');
 export const freshRound=()=>({moves:[],turn:1,c1:'',c2:'',h1:'',h2:'',ready1:false,ready2:false});
+
+// あっち向いてホイ：各フェーズで別々に手を確定・照合する。
+export const directions=['上','下','左','右'], arrows=['⬆️','⬇️','⬅️','➡️'];
+export const freshHoi=()=>({hoiPhase:'rps',hoiAttack:0,hoiMatch:1,hoiScore1:0,hoiScore2:0});
+export function hoiOutcome(r){
+  if(!r.h1||!r.h2)throw Error('まだ選択が完了していません。');
+  const a=Number(r.h1[0]),b=Number(r.h2[0]);
+  if(r.hoiPhase==='rps'){
+    const res=rpsResult(a,b);return {attack:res===1?1:res===-1?2:0,winner:0};
+  }
+  if(r.hoiPhase!=='dir'||![1,2].includes(r.hoiAttack))throw Error('ゲームの状態が不正です。');
+  return {attack:r.hoiAttack,winner:a===b?r.hoiAttack:0};
+}
+export function advanceHoi(r){
+  const {attack,winner}=hoiOutcome(r);
+  const dir=r.hoiPhase==='rps'&&attack!==0;
+  return {...freshRound(),round:r.round+1,hoiPhase:dir?'dir':'rps',hoiAttack:dir?attack:0,
+    hoiMatch:r.hoiMatch+(winner?1:0),hoiScore1:r.hoiScore1+(winner===1?1:0),hoiScore2:r.hoiScore2+(winner===2?1:0)};
+}
