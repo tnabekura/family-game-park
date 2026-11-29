@@ -1,7 +1,209 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7faf5"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><title>家族ゲーム広場</title><link rel="stylesheet" href="style.css?v=13"></head><body><main>
-<header><div class="eyebrow">FAMILY GAME PARK</div><h1>家族ゲーム広場</h1><p>離れていても、ひと勝負。</p></header>
-<div id="connection" class="notice" role="status">オンライン機能を接続中…</div><div id="error" class="error" role="alert" hidden></div>
-<section id="lobby"><h2>オンライン対戦</h2><div class="games"><button id="rpsCreate" class="game" disabled><span>✊ ✌️ ✋</span><b>じゃんけん</b><small>ルームを作る</small></button><button id="othCreate" class="game" disabled><span>⚫ ⚪</span><b>オセロ</b><small>ルームを作る</small></button><button id="hoiCreate" class="game hoiGame" disabled><span>👈 😆 👉</span><b>あっち向いてホイ！</b><small>ルームを作る</small></button></div><div class="panel"><h3>対戦に参加</h3><label for="codeInput">ルームコード（数字4桁）</label><div class="join"><input id="codeInput" maxlength="8" inputmode="numeric" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例 1234"><button id="join" disabled>参加</button></div><button id="resume" class="sub" hidden>前の対戦に戻る</button></div><h2>通信なしで遊ぶ</h2>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7faf5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<title>家族ゲーム広場</title>
+<link rel="stylesheet" href="style.css?v=13">
+</head>
+<body>
+<main>
+
+<header>
+<div class="eyebrow">FAMILY GAME PARK</div>
+<h1>家族ゲーム広場</h1>
+<p>離れていても、ひと勝負。</p>
+</header>
+
+<div id="connection" class="notice" role="status">オンライン機能を接続中…</div>
+<div id="error" class="error" role="alert" hidden></div>
+
+<section id="lobby">
+<h2>オンライン対戦</h2>
+
+<div class="games">
+<button id="rpsCreate" class="game" disabled>
+<span>✊ ✌️ ✋</span>
+<b>じゃんけん</b>
+<small>ルームを作る</small>
+</button>
+
+<button id="othCreate" class="game" disabled>
+<span>⚫ ⚪</span>
+<b>オセロ</b>
+<small>ルームを作る</small>
+</button>
+
+<button id="hoiCreate" class="game hoiGame" disabled>
+<span>👈 😆 👉</span>
+<b>あっち向いてホイ！</b>
+<small>ルームを作る</small>
+</button>
+</div>
+
+<div class="panel">
+<h3>対戦に参加</h3>
+<label for="codeInput">ルームコード（数字4桁）</label>
+<div class="join">
+<input id="codeInput" maxlength="8" inputmode="numeric" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例 1234">
+<button id="join" disabled>参加</button>
+</div>
+<button id="resume" class="sub" hidden>前の対戦に戻る</button>
+</div>
+
+<h2>ババ抜き</h2>
+<a class="offline" href="babanuki.html">🃏 ババ抜き　1～4人・CPU対戦　›</a>
+
+<h2>通信なしで遊ぶ</h2>
+
 <a class="offline" href="square-hunter.html">⚔️ 四角ハンター　進化編　›</a>
-<a class="offline" href="whack-a-mole.html">🔨 もぐらたたき　›</a><a class="offline" href="othello-local.html">⚫ オセロ　2人・CPU対戦　›</a><button id="localRps" class="offline">✊ じゃんけん　CPU対戦　›</button><div id="localArea" class="panel" hidden><h3>CPUとじゃんけん</h3><div class="hands" id="localHands"></div><p id="localResult" class="status">手を選んでね</p></div><button id="localHoi" class="offline">👈 あっち向いてホイ！　CPU対戦　›</button><div id="localHoiArea" class="panel" hidden><h3>CPUとあっち向いてホイ！</h3><p id="localHoiScore" class="hoiScore"></p><div class="players"><div class="panel"><small>あなた</small><div id="localHoiMine" class="bigHand">❔</div></div><div class="panel"><small>CPU</small><div id="localHoiOther" class="bigHand">❔</div></div></div><p id="localHoiStatus" class="status" aria-live="polite"></p><div id="localHoiHands" class="hands"></div><div id="localHoiDirs" class="dirGrid" hidden></div><button id="localHoiNext" class="primary" hidden>次へ</button><button id="localHoiReset" class="sub hoiReset">スコアをリセット</button></div></section>
-<section id="room" hidden><div class="roomtop"><button id="back" class="sub">‹ 広場へ</button><span id="round"></span></div><div class="panel invite"><h2 id="gameTitle"></h2><div class="eyebrow">ROOM CODE</div><strong id="roomCode" class="code"></strong><div class="actions"><button id="copyCode" class="sub">コードをコピー</button><button id="share" class="sub">招待リンク</button></div><p id="role"></p><p id="presence"></p></div><div id="waiting" class="panel status">相手の参加を待っています…</div><div id="playArea" hidden><div id="rps" hidden><div class="players"><div class="panel"><small>あなた</small><div id="myHand" class="bigHand">❔</div><b id="myState"></b></div><div class="panel"><small>相手</small><div id="theirHand" class="bigHand">❔</div><b id="theirState"></b></div></div><p id="rpsStatus" class="status" aria-live="polite"></p><div id="hands" class="hands"></div><p class="fine">両方の手が確定するまで相手の手は公開されません。</p></div><div id="hoi" hidden><div id="hoiScore" class="hoiScore"></div><div class="players"><div class="panel"><small id="hoiMyRole">あなた</small><div id="hoiMine" class="bigHand">❔</div><b id="hoiMyState"></b></div><div class="panel"><small id="hoiTheirRole">相手</small><div id="hoiOther" class="bigHand">❔</div><b id="hoiTheirState"></b></div></div><p id="hoiStatus" class="status" aria-live="polite"></p><div id="hoiHands" class="hands"></div><div id="hoiDirs" class="dirGrid" hidden></div><p class="fine">じゃんけんの勝者が指をさし、敗者が顔を向けます。方向が一致したら攻撃側の勝ち！</p></div><div id="othello" hidden><div class="players"><div id="blackCard" class="panel score"><span class="disc black"></span><div><small id="blackName"></small><b id="blackScore">2</b></div></div><div id="whiteCard" class="panel score"><span class="disc white"></span><div><small id="whiteName"></small><b id="whiteScore">2</b></div></div></div><p id="othStatus" class="status" aria-live="polite"></p><div class="frame"><div id="board" class="board" aria-label="オセロ盤"></div></div><button id="guide" class="sub">ガイド ON</button><p class="fine">黒が先手。置けない場合は自動パス。金色の印は最後の手。</p></div><button id="rematch" class="primary" hidden>もう一戦！</button></div><button id="endRoom" class="sub danger">ルームを終了（2人とも）</button></section><footer>家族ゲーム広場 · v1.3</footer></main><script type="module" src="app.js?v=13"></script></body></html>
+<a class="offline" href="whack-a-mole.html">🔨 もぐらたたき　›</a>
+<a class="offline" href="othello-local.html">⚫ オセロ　2人・CPU対戦　›</a>
+
+<button id="localRps" class="offline">✊ じゃんけん　CPU対戦　›</button>
+
+<div id="localArea" class="panel" hidden>
+<h3>CPUとじゃんけん</h3>
+<div class="hands" id="localHands"></div>
+<p id="localResult" class="status">手を選んでね</p>
+</div>
+
+<button id="localHoi" class="offline">👈 あっち向いてホイ！　CPU対戦　›</button>
+
+<div id="localHoiArea" class="panel" hidden>
+<h3>CPUとあっち向いてホイ！</h3>
+<p id="localHoiScore" class="hoiScore"></p>
+
+<div class="players">
+<div class="panel">
+<small>あなた</small>
+<div id="localHoiMine" class="bigHand">❔</div>
+</div>
+<div class="panel">
+<small>CPU</small>
+<div id="localHoiOther" class="bigHand">❔</div>
+</div>
+</div>
+
+<p id="localHoiStatus" class="status" aria-live="polite"></p>
+<div id="localHoiHands" class="hands"></div>
+<div id="localHoiDirs" class="dirGrid" hidden></div>
+<button id="localHoiNext" class="primary" hidden>次へ</button>
+<button id="localHoiReset" class="sub hoiReset">スコアをリセット</button>
+</div>
+</section>
+
+<section id="room" hidden>
+
+<div class="roomtop">
+<button id="back" class="sub">‹ 広場へ</button>
+<span id="round"></span>
+</div>
+
+<div class="panel invite">
+<h2 id="gameTitle"></h2>
+<div class="eyebrow">ROOM CODE</div>
+<strong id="roomCode" class="code"></strong>
+
+<div class="actions">
+<button id="copyCode" class="sub">コードをコピー</button>
+<button id="share" class="sub">招待リンク</button>
+</div>
+
+<p id="role"></p>
+<p id="presence"></p>
+</div>
+
+<div id="waiting" class="panel status">相手の参加を待っています…</div>
+
+<div id="playArea" hidden>
+
+<div id="rps" hidden>
+<div class="players">
+<div class="panel">
+<small>あなた</small>
+<div id="myHand" class="bigHand">❔</div>
+<b id="myState"></b>
+</div>
+
+<div class="panel">
+<small>相手</small>
+<div id="theirHand" class="bigHand">❔</div>
+<b id="theirState"></b>
+</div>
+</div>
+
+<p id="rpsStatus" class="status" aria-live="polite"></p>
+<div id="hands" class="hands"></div>
+<p class="fine">両方の手が確定するまで相手の手は公開されません。</p>
+</div>
+
+<div id="hoi" hidden>
+<div id="hoiScore" class="hoiScore"></div>
+
+<div class="players">
+<div class="panel">
+<small id="hoiMyRole">あなた</small>
+<div id="hoiMine" class="bigHand">❔</div>
+<b id="hoiMyState"></b>
+</div>
+
+<div class="panel">
+<small id="hoiTheirRole">相手</small>
+<div id="hoiOther" class="bigHand">❔</div>
+<b id="hoiTheirState"></b>
+</div>
+</div>
+
+<p id="hoiStatus" class="status" aria-live="polite"></p>
+<div id="hoiHands" class="hands"></div>
+<div id="hoiDirs" class="dirGrid" hidden></div>
+<p class="fine">じゃんけんの勝者が指をさし、敗者が顔を向けます。方向が一致したら攻撃側の勝ち！</p>
+</div>
+
+<div id="othello" hidden>
+
+<div class="players">
+<div id="blackCard" class="panel score">
+<span class="disc black"></span>
+<div>
+<small id="blackName"></small>
+<b id="blackScore">2</b>
+</div>
+</div>
+
+<div id="whiteCard" class="panel score">
+<span class="disc white"></span>
+<div>
+<small id="whiteName"></small>
+<b id="whiteScore">2</b>
+</div>
+</div>
+</div>
+
+<p id="othStatus" class="status" aria-live="polite"></p>
+
+<div class="frame">
+<div id="board" class="board" aria-label="オセロ盤"></div>
+</div>
+
+<button id="guide" class="sub">ガイド ON</button>
+<p class="fine">黒が先手。置けない場合は自動パス。金色の印は最後の手。</p>
+</div>
+
+<button id="rematch" class="primary" hidden>もう一戦！</button>
+</div>
+
+<button id="endRoom" class="sub danger">ルームを終了（2人とも）</button>
+</section>
+
+<footer>家族ゲーム広場 · v1.3</footer>
+</main>
+
+<script type="module" src="app.js?v=13"></script>
+</body>
+</html>
